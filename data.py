@@ -32,7 +32,6 @@ def league_table(matches: pd.DataFrame) -> pd.DataFrame:
     for i in matches.itertuples():
         match i.FTR:
             case 'H':
-                table.loc[i.HomeTeam,"Team"] = i.HomeTeam
                 table.loc[i.HomeTeam,["Played","W"]] += 1
                 table.loc[i.HomeTeam,"GF"] += i.FTHG
                 table.loc[i.HomeTeam,"GA"] += i.FTAG
@@ -44,7 +43,6 @@ def league_table(matches: pd.DataFrame) -> pd.DataFrame:
                 table.loc[i.AwayTeam,"GA"] += i.FTHG
 
             case 'A':
-                table.loc[i.AwayTeam,"Team"] = i.AwayTeam
                 table.loc[i.AwayTeam,["Played","W"]] += 1
                 table.loc[i.AwayTeam,"GF"] += i.FTAG
                 table.loc[i.AwayTeam,"GA"] += i.FTHG
@@ -56,13 +54,11 @@ def league_table(matches: pd.DataFrame) -> pd.DataFrame:
                 table.loc[i.HomeTeam,"GA"] += i.FTAG
 
             case 'D':
-                table.loc[i.HomeTeam,"Team"] = i.HomeTeam
                 table.loc[i.HomeTeam,["Played","D"]] += 1
                 table.loc[i.HomeTeam,"GF"] += i.FTHG
                 table.loc[i.HomeTeam,"GA"] += i.FTAG
                 table.loc[i.HomeTeam,"Points"] += 1
 
-                table.loc[i.AwayTeam,"Team"] = i.AwayTeam
                 table.loc[i.AwayTeam,["Played","D"]] += 1
                 table.loc[i.AwayTeam,"GF"] += i.FTAG
                 table.loc[i.AwayTeam,"GA"] += i.FTHG
