@@ -7,8 +7,8 @@ def load_season(path: str) -> pd.DataFrame:
 
     matches = pd.read_csv(path)
     matches = matches[COLUMNS].dropna()
-    matches["Date"] = pd.to_datetime(matches["Date"], dayfirst=True)
-    matches = matches.sort_values(by="Date")
+    matches["Date"] = pd.to_datetime(matches["Date"], format="mixed", dayfirst=True)
+    matches = matches.sort_values(by="Date").reset_index(drop=True)
     return matches
 
 
@@ -37,7 +37,6 @@ def league_table(matches: pd.DataFrame) -> pd.DataFrame:
                 table.loc[i.HomeTeam,"GA"] += i.FTAG
                 table.loc[i.HomeTeam,"Points"] += 3
 
-                table.loc[i.AwayTeam,"Team"] = i.AwayTeam
                 table.loc[i.AwayTeam,["Played","L"]] += 1
                 table.loc[i.AwayTeam,"GF"] += i.FTAG
                 table.loc[i.AwayTeam,"GA"] += i.FTHG
@@ -48,7 +47,6 @@ def league_table(matches: pd.DataFrame) -> pd.DataFrame:
                 table.loc[i.AwayTeam,"GA"] += i.FTHG
                 table.loc[i.AwayTeam,"Points"] += 3
 
-                table.loc[i.HomeTeam,"Team"] = i.HomeTeam
                 table.loc[i.HomeTeam,["Played","L"]] += 1
                 table.loc[i.HomeTeam,"GF"] += i.FTHG
                 table.loc[i.HomeTeam,"GA"] += i.FTAG

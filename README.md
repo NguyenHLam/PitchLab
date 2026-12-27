@@ -35,7 +35,7 @@ Rename the file by season; for example, `prem_2324.csv` is the 2023/2024 season.
 **xG Model.** Competition data comes from [StatsBomb Open Data](https://github.com/statsbomb/open-data). No external downloads are necessary, data will be 
 provided within the files via `import`.
 
-Python files require at least Python 3.9 and libraries specified in `requirements.txt`, namely NumPy, Pandas, Matplotlib and Sckit-Learn. 
+Python files require at least Python 3.10 and libraries specified in `requirements.txt`, namely NumPy, Pandas, Matplotlib and Sckit-Learn. 
 
 ```bash
 python -m venv .venv
