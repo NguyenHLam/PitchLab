@@ -13,8 +13,8 @@ seasons from 2016 to 2025. Expansion to other European leagues is planned.
 | --- | --- | --- |
 | `main.py` | Entry point. Loads a season, prints the first matches and the league table. Later stages get called from here. | IN PROGRESS |
 | `data.py` | `load_season` cleans one season's CSV; `league_table` builds standings from the results. | COMPLETE |
-| `elo.py` | Calculates expected scores, updates ratings match-by-match and plots them over time. | PLANNED |
-| `model.py` | Fits the Poisson goals model, turns expected goals into scoreline and win/draw/loss probabilities, and scores them with log loss. | PLANNED |
+| `elo.py` | Calculates expected scores, updates ratings match-by-match and plots them over time. | COMPLETE |
+| `model.py` | Fits the Poisson goals model, turns expected goals into scoreline and win/draw/loss probabilities, and scores them with log loss. | IN PROGRESS |
 | `simulate.py` | Simulates a season many times to estimate title, top-four and relgation chances. | PLANNED |
 | `simulator.cpp` | C++ version of the simulator for comparing speed with Python. | PLANNED |
 
